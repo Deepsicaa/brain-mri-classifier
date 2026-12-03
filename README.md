@@ -1,8 +1,57 @@
-# Brain MRI tumour classifier: educational demo
+# Brain MRI Classifier
 
-An educational image classifier that assigns one of four **dataset labels** to a 2D brain MRI slice: glioma, meningioma, pituitary tumour or no tumour. It uses PyTorch, torchvision, scikit-learn and Streamlit, and was trained on Masoud Nickparvar's [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) (Kaggle, CC BY 4.0).
+**An educational image classifier for 2D brain MRI slices**, built end to end: dataset audit → leakage-aware split → PyTorch training → single held-out evaluation → a themed web app with live inference.
 
-> **Not a medical device.** This is a portfolio and learning project. Its outputs are limited to the four labels of one public dataset, and it must not be used for diagnosis.
+**Live demo: [brain-mri-classifier-swart.vercel.app](https://brain-mri-classifier-swart.vercel.app)**
+
+> ⚠️ **Not a medical device.** This is a portfolio and learning project. It only predicts one of four labels from one public dataset (glioma, meningioma, pituitary tumour, no tumour), and it must not be used for diagnosis.
+
+![Landing page with the particle brain](docs/images/landing.png)
+
+## What it does
+
+| | |
+|---|---|
+| **Try an example** | Pick one of 1,592 held-out test slices by neutral ID. You see the live prediction and all four scores, then reveal the dataset label to compare. Filter by correct or incorrect predictions. |
+| **Upload from gallery** | Choose or drag in a JPEG, PNG or WebP image. Review it first (rotate, replace, clear), then run the classifier. The image is classified in memory and never stored. |
+| **Use camera** | Live camera capture with Capture, Retake and Use photo. Falls back to the device's camera app. |
+| **Results** | Test metrics, per-class table, interactive confusion matrix, common errors and training curves. |
+| **About** | Dataset, audit findings, split, model details and limitations. |
+
+<p>
+  <img src="docs/images/classifier.png" alt="Classifier page: scan on the left, prediction and scores on the right" width="64%">
+  <img src="docs/images/mobile-upload-result.png" alt="Upload result on mobile with the experimental note" width="30%">
+</p>
+
+![Scroll sequence: the brain grows, shifts left and the four labels appear](docs/images/landing-scroll.png)
+
+## Highlights
+
+- **Data audit first.** The audit found 153 exact-duplicate groups, and flipped, rotated or re-encoded copies of test images inside training. The dataset's notes say overlap was removed, which holds only at the byte level. It also found near-identical images with conflicting labels, and no patient IDs. All of this shaped the split. See [`reports/audit.md`](reports/audit.md).
+- **Leakage-aware split.** The supplied test set is kept. Training copies of test images and label-conflict groups are removed, and validation comes from a seeded `StratifiedGroupKFold`.
+- **Honest evaluation.** One test run, macro-F1 **0.922**, falling to **0.863** when duplicate test images are counted once. The main failure is tumour slices predicted as "no tumour", analysed in [`reports/error_review.md`](reports/error_review.md).
+- **Same model, two runtimes.** Locally the site runs the PyTorch checkpoint. The Vercel deployment runs an ONNX export, verified to give identical labels and scores within 1e-5 on every held-out slice.
+- **Careful UX.** Inputs stay local until you press Run. Server-side validation strips metadata. Late responses are discarded. Reduced motion and keyboard use are supported, and every upload result says scores are uncalibrated and cannot establish or rule out a tumour.
+
+## Tech stack
+
+PyTorch · torchvision · scikit-learn · FastAPI · ONNX Runtime · React · TypeScript · Vite · Three.js · Vercel
+
+## Quick look
+
+```bash
+git clone https://github.com/Deepsicaa/brain-mri-classifier.git
+cd brain-mri-classifier
+python3 -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt && pip install -e .
+python scripts/audit.py && python scripts/make_splits.py        # download + audit + split
+python scripts/train.py --arch resnet18 && python scripts/train.py --select
+./scripts/serve.sh                                                # http://localhost:8000
+```
+
+The trained checkpoint and dataset images are not in the repo; the steps below recreate them. Full details follow.
+
+---
 
 ## Results
 
@@ -31,7 +80,7 @@ The CNN's validation score was unstable in early epochs (see `reports/training_c
 | No tumour | 0.995 | 0.819 | 400 |
 | Pituitary tumour | 0.980 | 0.990 | 399 |
 
-![Confusion matrix](reports/confusion_matrix.png)
+![Confusion matrix](docs/images/results-confusion.png)
 
 **Main failure: 88 tumour images (7.4% of tumour test images) were predicted as "no tumour"**: 47 glioma, 39 meningioma and 2 pituitary, many at high confidence. Most of those shown are axial T2/FLAIR-style slices with visible lesions. The likely cause is the source confound described under Limitations; see `reports/error_review.md`. Validation (0.975) is clearly higher than test (0.922), which suggests validation shares more source style with training than the test set does.
 
@@ -198,3 +247,8 @@ See `reports/audit.md` and `reports/splits_summary.md` for full details.
 - **Image-level results.** With no patient IDs, slices from the same patient or scan can sit in both training and test. Unconfirmed near-duplicate candidates are not grouped. Real-world performance would be lower.
 - **Source confound.** No-tumour images come from a different source (Br35H; mostly axial FLAIR/T2 slices) than most tumour images (figshare; mostly contrast-enhanced T1 slices). A model can reach high scores partly by recognising source or sequence style rather than pathology.
 - The model always picks one of the four dataset labels, even for images unlike the training data.
+
+## Credits and licence
+
+- Data: [Brain Tumor MRI Dataset](https://www.kaggle.com/datasets/masoudnickparvar/brain-tumor-mri-dataset) by Masoud Nickparvar, licensed CC BY 4.0. It combines the figshare, SARTAJ and Br35H datasets. The deployed site includes the 1,592 held-out test images, with attribution.
+- Built with help from Claude Code.

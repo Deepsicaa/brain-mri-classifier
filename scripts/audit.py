@@ -31,6 +31,14 @@ CONFIRM_CORR = 0.95  # pixel correlation at or above which a candidate is treate
 DOC_EVIDENCE = ROOT / "docs" / "patient_id_evidence.md"
 
 
+def _display_path(p: Path) -> str:
+    """Show paths under the home folder as ~/... so reports don't record the local username."""
+    try:
+        return "~/" + str(Path(p).resolve().relative_to(Path.home()))
+    except ValueError:
+        return str(p)
+
+
 def sha256(path: Path) -> str:
     h = hashlib.sha256()
     with open(path, "rb") as f:
@@ -292,7 +300,7 @@ def main():
         "## Source",
         f"- Source: `{source}`",
         f"- Resolved Kaggle version: **{version if version is not None else 'n/a (local directory)'}**",
-        f"- Local root: `{root}` (read-only; nothing in it was modified)",
+        f"- Local root: `{_display_path(root)}` (read-only; nothing in it was modified)",
         "",
         "## Directory tree (as found)",
         "```", tree_text(root), "```",
