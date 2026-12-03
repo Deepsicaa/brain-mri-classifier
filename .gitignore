@@ -1,0 +1,26 @@
+# environments / caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+.DS_Store
+
+# data, intermediates, models (never commit)
+data/
+.tmp/
+checkpoints/
+*.pt
+*.pth
+*.zip
+
+# credentials
+.env
+kaggle.json
+credentials.json
+token.json
+.streamlit/secrets.toml
+
+# machine-specific / build artefacts
+reports/dataset_location.json
+*.egg-info/

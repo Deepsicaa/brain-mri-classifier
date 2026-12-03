@@ -1,0 +1,13 @@
+torch>=2.5
+torchvision>=0.20
+scikit-learn>=1.5
+pandas>=2.2
+numpy>=1.26
+pillow>=10.4
+imagehash>=4.3
+matplotlib>=3.9
+streamlit>=1.40
+kagglehub>=0.3
+pytest>=8.0
+fastapi>=0.115
+uvicorn>=0.30

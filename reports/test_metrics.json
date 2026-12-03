@@ -1,0 +1,114 @@
+{
+  "evaluated_at": "2026-11-29T06:29:58+00:00",
+  "checkpoint": "selected.pt",
+  "arch": "resnet18",
+  "train_info": {
+    "epoch": 10,
+    "val_macro_f1": 0.9749048860278462,
+    "val_acc": 0.9783001808318263,
+    "epochs": 12,
+    "lr": 0.0003,
+    "batch_size": 32,
+    "device": "mps",
+    "split_file": "reports/splits.csv"
+  },
+  "device": "cpu",
+  "test": {
+    "n": 1592,
+    "accuracy": 0.9221105527638191,
+    "macro_f1": 0.922261147697627,
+    "per_class": {
+      "glioma": {
+        "precision": 0.9939393939393939,
+        "recall": 0.8241206030150754,
+        "f1": 0.9010989010989011,
+        "support": 398
+      },
+      "meningioma": {
+        "precision": 0.9212598425196851,
+        "recall": 0.8886075949367088,
+        "f1": 0.904639175257732,
+        "support": 395
+      },
+      "no_tumour": {
+        "precision": 0.8189300411522634,
+        "recall": 0.995,
+        "f1": 0.8984198645598194,
+        "support": 400
+      },
+      "pituitary": {
+        "precision": 0.9898734177215189,
+        "recall": 0.9799498746867168,
+        "f1": 0.9848866498740554,
+        "support": 399
+      }
+    }
+  },
+  "test_one_per_group": {
+    "n": 1182,
+    "accuracy": 0.9060913705583756,
+    "macro_f1": 0.8634283913814917,
+    "per_class": {
+      "glioma": {
+        "precision": 0.9932659932659933,
+        "recall": 0.8240223463687151,
+        "f1": 0.9007633587786259,
+        "support": 358
+      },
+      "meningioma": {
+        "precision": 0.9262295081967213,
+        "recall": 0.8968253968253969,
+        "f1": 0.9112903225806451,
+        "support": 378
+      },
+      "no_tumour": {
+        "precision": 0.4935064935064935,
+        "recall": 0.987012987012987,
+        "f1": 0.658008658008658,
+        "support": 77
+      },
+      "pituitary": {
+        "precision": 0.989041095890411,
+        "recall": 0.978319783197832,
+        "f1": 0.9836512261580381,
+        "support": 369
+      }
+    }
+  },
+  "confusion_matrix": {
+    "labels": [
+      "glioma",
+      "meningioma",
+      "no_tumour",
+      "pituitary"
+    ],
+    "matrix": [
+      [
+        328,
+        23,
+        47,
+        0
+      ],
+      [
+        1,
+        351,
+        39,
+        4
+      ],
+      [
+        0,
+        2,
+        398,
+        0
+      ],
+      [
+        1,
+        5,
+        2,
+        391
+      ]
+    ]
+  },
+  "tumour_predicted_no_tumour": 88,
+  "no_tumour_predicted_tumour": 2
+}

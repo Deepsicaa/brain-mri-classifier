@@ -1,0 +1,131 @@
+.page-head {
+  max-width: 900px;
+}
+.table-note {
+  margin: var(--space-3) 0 0;
+}
+.reason-list {
+  margin: var(--space-4) 0 0;
+  padding-left: 1.2em;
+}
+.chart-panel {
+  margin-top: var(--space-5);
+}
+
+/* confusion matrix */
+.cm {
+  position: relative;
+}
+.cm-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 3px;
+  font-size: var(--text-sm);
+  font-variant-numeric: tabular-nums;
+  padding: var(--space-2);
+}
+.cm-table th {
+  font-weight: 500;
+  color: var(--color-text-2);
+  padding: var(--space-2) var(--space-3);
+  white-space: nowrap;
+}
+.cm-table thead th {
+  text-align: center;
+}
+.cm-table tbody th {
+  text-align: right;
+}
+.cm-corner {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  font-size: var(--text-xs);
+  color: var(--color-text-3) !important;
+}
+.cm-table td {
+  height: 74px;
+  min-width: 96px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  cursor: default;
+}
+.cm-table td:focus-visible {
+  outline-offset: 1px;
+}
+.cm-n {
+  display: block;
+  font-size: var(--text-lg);
+  font-weight: 600;
+}
+.cm-p {
+  display: block;
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+.cm-diag .cm-n {
+  font-weight: 700;
+}
+.cm-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+.cm-legend-bar {
+  width: 160px;
+  height: 8px;
+  border-radius: var(--radius-pill);
+}
+
+/* chart */
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-bottom: var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-text-2);
+}
+.chart-legend-item,
+.tooltip-row {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.tooltip-row {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: 2px;
+}
+.swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex: none;
+}
+.chart-svg-wrap {
+  position: relative;
+  overflow-x: auto;
+}
+.chart-svg-wrap svg {
+  display: block;
+  width: 100%;
+  min-width: 560px;
+  height: auto;
+}
+.axis-label {
+  fill: var(--color-text-3);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+.axis-title {
+  fill: var(--color-text-2);
+  font-size: 12px;
+}
+.direct-label {
+  font-size: 12px;
+  font-weight: 500;
+}

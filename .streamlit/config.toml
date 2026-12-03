@@ -1,0 +1,13 @@
+# Same palette as frontend/src/theme/tokens.css (the React site at http://localhost:8000 is the primary UI).
+[theme]
+base = "dark"
+primaryColor = "#6941d9"
+backgroundColor = "#08080a"
+secondaryBackgroundColor = "#121216"
+textColor = "#f4f1eb"
+borderColor = "#2b2b33"
+linkColor = "#bda7ff"
+font = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+headingFont = "Geist:https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap"
+baseRadius = "12px"
+showWidgetBorder = true

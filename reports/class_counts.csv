@@ -1,0 +1,6 @@
+orig_label,train,test,total
+glioma,1400,400,1800
+meningioma,1400,400,1800
+no_tumour,1400,400,1800
+pituitary,1400,400,1800
+total,5600,1600,7200

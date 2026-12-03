@@ -1,0 +1,80 @@
+/*
+ * Design tokens: the single source of colour, type and spacing for every route.
+ * New pages inherit everything by using these variables (or the classes in base.css).
+ */
+:root {
+  /* surfaces */
+  --color-bg: #08080a;
+  --color-panel: #121216;
+  --color-panel-raised: #18181e;
+  --color-border: #2b2b33;
+  --color-border-strong: #3a3a45;
+
+  /* text */
+  --color-text: #f4f1eb;
+  --color-text-2: #b3afbb;
+  --color-text-3: #8c8896;
+
+  /* actions */
+  --color-primary: #6941d9;
+  --color-primary-hover: #7a55e6;
+  --color-primary-press: #5a34c4;
+  --color-on-primary: #ffffff;
+  --color-focus: #bda7ff;
+
+  /* accents (particles, charts) */
+  --color-ivory: #f2ece0;
+  --color-gold: #d6a24a;
+  --color-violet: #8a6cf0;
+  --color-series-1: #8a6cf0; /* validated on --color-panel (dataviz validator, dark) */
+  --color-series-2: #bb8226;
+
+  /* status: always paired with an icon or text */
+  --color-success: #57b98a;
+  --color-danger: #ef7b7b;
+  --color-warning: #e0b25a;
+
+  /* type */
+  --font-sans: "Geist", "Inter", "Helvetica Neue", Helvetica, Arial, system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --text-xs: 13px;
+  --text-sm: 14px;
+  --text-md: 16px;
+  --text-lg: 18px;
+  --text-xl: clamp(20px, 1.6vw, 24px);
+  --text-h3: clamp(22px, 2vw, 28px);
+  --text-h2: clamp(2.2rem, 4.4vw, 4.25rem);
+  --text-h1: clamp(2.6rem, 5.4vw, 5.25rem);
+  --text-display: clamp(3rem, 6vw, 6.75rem);
+  --tracking-tight: -0.045em;
+  --tracking-snug: -0.02em;
+  --leading-tight: 0.92;
+
+  /* spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+  --space-9: 112px;
+
+  /* layout */
+  --page-max: 1240px;
+  --gutter: clamp(20px, 4.5vw, 64px);
+  --header-h: 68px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+
+  color-scheme: dark;
+}
+
+@media (max-width: 859px) {
+  :root {
+    --header-h: 60px;
+  }
+}
